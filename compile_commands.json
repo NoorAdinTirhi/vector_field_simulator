@@ -1,0 +1,44 @@
+[
+{
+  "directory": "/home/computer/Documents/front_line_game",
+  "command": "/usr/bin/c++  -I/home/computer/Documents/front_line_game -I/home/computer/Documents/front_line_game/include -O2 -g -DNDEBUG -std=c++26 -Wall -Wextra -Wpedantic -o CMakeFiles/front_line_game.dir/main.cpp.o -c /home/computer/Documents/front_line_game/main.cpp",
+  "file": "/home/computer/Documents/front_line_game/main.cpp",
+  "output": "CMakeFiles/front_line_game.dir/main.cpp.o"
+},
+{
+  "directory": "/home/computer/Documents/front_line_game",
+  "command": "/usr/bin/c++  -I/home/computer/Documents/front_line_game -I/home/computer/Documents/front_line_game/include -O2 -g -DNDEBUG -std=c++26 -Wall -Wextra -Wpedantic -o CMakeFiles/front_line_game.dir/src/drawer.cpp.o -c /home/computer/Documents/front_line_game/src/drawer.cpp",
+  "file": "/home/computer/Documents/front_line_game/src/drawer.cpp",
+  "output": "CMakeFiles/front_line_game.dir/src/drawer.cpp.o"
+},
+{
+  "directory": "/home/computer/Documents/front_line_game",
+  "command": "/usr/bin/c++  -I/home/computer/Documents/front_line_game -I/home/computer/Documents/front_line_game/include -O2 -g -DNDEBUG -std=c++26 -Wall -Wextra -Wpedantic -o CMakeFiles/front_line_game.dir/src/map.cpp.o -c /home/computer/Documents/front_line_game/src/map.cpp",
+  "file": "/home/computer/Documents/front_line_game/src/map.cpp",
+  "output": "CMakeFiles/front_line_game.dir/src/map.cpp.o"
+},
+{
+  "directory": "/home/computer/Documents/front_line_game",
+  "command": "/usr/bin/c++  -I/home/computer/Documents/front_line_game -I/home/computer/Documents/front_line_game/include -O2 -g -DNDEBUG -std=c++26 -Wall -Wextra -Wpedantic -o CMakeFiles/front_line_game.dir/src/map_block.cpp.o -c /home/computer/Documents/front_line_game/src/map_block.cpp",
+  "file": "/home/computer/Documents/front_line_game/src/map_block.cpp",
+  "output": "CMakeFiles/front_line_game.dir/src/map_block.cpp.o"
+},
+{
+  "directory": "/home/computer/Documents/front_line_game",
+  "command": "/usr/bin/c++  -I/home/computer/Documents/front_line_game -I/home/computer/Documents/front_line_game/include -O2 -g -DNDEBUG -std=c++26 -Wall -Wextra -Wpedantic -o CMakeFiles/front_line_game.dir/src/node.cpp.o -c /home/computer/Documents/front_line_game/src/node.cpp",
+  "file": "/home/computer/Documents/front_line_game/src/node.cpp",
+  "output": "CMakeFiles/front_line_game.dir/src/node.cpp.o"
+},
+{
+  "directory": "/home/computer/Documents/front_line_game",
+  "command": "/usr/bin/c++  -I/home/computer/Documents/front_line_game -I/home/computer/Documents/front_line_game/include -O2 -g -DNDEBUG -std=c++26 -Wall -Wextra -Wpedantic -o CMakeFiles/front_line_game.dir/src/reader.cpp.o -c /home/computer/Documents/front_line_game/src/reader.cpp",
+  "file": "/home/computer/Documents/front_line_game/src/reader.cpp",
+  "output": "CMakeFiles/front_line_game.dir/src/reader.cpp.o"
+},
+{
+  "directory": "/home/computer/Documents/front_line_game",
+  "command": "/usr/bin/c++  -I/home/computer/Documents/front_line_game -I/home/computer/Documents/front_line_game/include -O2 -g -DNDEBUG -std=c++26 -Wall -Wextra -Wpedantic -o CMakeFiles/front_line_game.dir/src/unit.cpp.o -c /home/computer/Documents/front_line_game/src/unit.cpp",
+  "file": "/home/computer/Documents/front_line_game/src/unit.cpp",
+  "output": "CMakeFiles/front_line_game.dir/src/unit.cpp.o"
+}
+]
