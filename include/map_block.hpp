@@ -1,19 +1,29 @@
 #pragma once
 
 #include "node.hpp"
+#include "drawer.hpp"
 #include <utility>
 
 //this is the object that will handle visualisation of nodes
 // mainly the position and shape of the node
 
 struct map_block {
-    node graph_node;
+    node* graph_node;
 
-    map_block(node graph_node);
+    pair <float, float> pos;
+
+    map_block(node* graph_node, float x, float y);
     ~map_block();
+
+    virtual void draw_block();
 };
 
 
-struct square_block : map_block {
+struct rect_block : map_block {
+    pair<float, float> dimensions;
 
+    rect_block (node* graph_node, float x, float y, float width, float height);
+    ~rect_block();
+
+    void draw_block() override;
 };

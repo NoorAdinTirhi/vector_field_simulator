@@ -7,6 +7,7 @@
 #include <iostream>
 #include <string>
 #include <map>
+#include <set>
 
 using namespace std;
 
@@ -14,5 +15,8 @@ struct node {
 	node();
 	~node();
 
-	std::map<int, node> neighbors;
+	std::map<int, node*> ordered_neighbors;
+	std::set<node*> neighbors;
+
+	void add_neighbor (int cost, node* neighbor);
 };

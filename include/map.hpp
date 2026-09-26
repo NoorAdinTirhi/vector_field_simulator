@@ -6,13 +6,33 @@
 #include <string>
 #include <vector>
 #include <iostream>
+#include <assert.h>
 
 #include "map_block.hpp"
+#include "drawer.hpp"
 
 struct node_map {
-	std::vector<node> grapgh;
+	std::vector<map_block*> graph;
 
 
 	node_map ();
 	~node_map ();
+
+	void draw_map();
 };
+
+struct checker_map : node_map {
+	int width;
+	int height;
+	float spacing_x;
+	float spacing_y;
+
+	vector<vector<map_block*>> block_matrix;
+	
+	checker_map (int windth, int height, float spacing_x, float spacing_y);
+	~checker_map ();
+
+	pair <float, float> get_pos(pair<int, int> coordinates);
+	pair <float, float> get_dim();
+};
+
