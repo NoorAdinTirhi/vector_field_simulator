@@ -1,9 +1,15 @@
 #include "include/map.hpp"
+#include "map_block.hpp"
+#include <memory>
 
 
 node_map::node_map() {};
 
 node_map::~node_map() = default;
+
+std::unique_ptr<node_map> node_map::global_map = nullptr;
+
+void node_map::draw_map(){};
 
 pair <float, float> checker_map::get_pos (pair<int, int> coordinates){
     Drawer* drawer = Drawer::get();
@@ -63,5 +69,13 @@ checker_map::checker_map(int width, int height, float spacing_x, float spacing_y
             if (j < width - 1 and i < height - 1)
                 block_matrix[i][j]->graph_node->add_neighbor(1, this->block_matrix[i+1][j+1]->graph_node);
         };
+    };
+};
+
+checker_map::~checker_map() = default;
+
+void checker_map::draw_map() {
+    for(map_block* block: this->graph){
+        block->draw_block();
     };
 };

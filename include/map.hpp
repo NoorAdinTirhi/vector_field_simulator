@@ -5,6 +5,7 @@
 
 #include <string>
 #include <vector>
+#include <memory>
 #include <iostream>
 #include <assert.h>
 
@@ -12,13 +13,15 @@
 #include "drawer.hpp"
 
 struct node_map {
+	// owns the single active map; assign with std::make_unique<SomeDerivedMap>(...)
+	static std::unique_ptr<node_map> global_map;
 	std::vector<map_block*> graph;
 
 
 	node_map ();
-	~node_map ();
+	virtual ~node_map ();
 
-	void draw_map();
+	void virtual draw_map();
 };
 
 struct checker_map : node_map {
@@ -32,6 +35,7 @@ struct checker_map : node_map {
 	checker_map (int windth, int height, float spacing_x, float spacing_y);
 	~checker_map ();
 
+	void draw_map() override;
 	pair <float, float> get_pos(pair<int, int> coordinates);
 	pair <float, float> get_dim();
 };

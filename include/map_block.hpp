@@ -16,6 +16,7 @@ struct map_block {
     ~map_block();
 
     virtual void draw_block();
+    
 };
 
 
