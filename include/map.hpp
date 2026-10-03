@@ -3,10 +3,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include <string>
 #include <vector>
 #include <memory>
-#include <iostream>
 #include <assert.h>
 
 #include "map_block.hpp"
