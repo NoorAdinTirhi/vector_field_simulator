@@ -16,6 +16,8 @@ struct map_block {
     ~map_block();
 
     virtual void draw_block();
+    virtual void update_block();
+    virtual void update_block(pair<float, float> coordindates, pair<float, float> dimensions);
     
 };
 
@@ -27,4 +29,6 @@ struct rect_block : map_block {
     ~rect_block();
 
     void draw_block() override;
+
+    void update_block(pair<float, float> coordindates, pair<float, float> dimensions) override;
 };

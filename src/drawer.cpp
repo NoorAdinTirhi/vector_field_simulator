@@ -1,11 +1,15 @@
 #include "include/drawer.hpp"
+#include <SDL3/SDL_log.h>
 #include <SDL3/SDL_rect.h>
 #include <SDL3/SDL_render.h>
 
+#include <string>
+#include <iostream>
+#include <format>
 Drawer* Drawer::drawer = nullptr;
 
 Drawer::Drawer() {
-    bool sdl_init_result = SDL_CreateWindowAndRenderer("front line game", WINDOW_HEIGHT, WINDOW_WIDTH, SDL_WINDOW_RESIZABLE, &this->gWindow, &this->gRenderer);
+    bool sdl_init_result = SDL_CreateWindowAndRenderer("front line game", WINDOW_WIDTH, WINDOW_HEIGHT, SDL_WINDOW_RESIZABLE, &this->gWindow, &this->gRenderer);
     assert (sdl_init_result);
 };
 
@@ -29,5 +33,4 @@ void Drawer::draw_rectangle(pair<float, float> dimensions, pair<float, float> po
 
     SDL_SetRenderDrawColorFloat(gRenderer, 255, 0, 0, 255);
     SDL_RenderRect(gRenderer, checker_block);
-
 }
