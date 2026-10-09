@@ -15,6 +15,7 @@ using namespace std;
 
 #define WINDOW_HEIGHT 720
 #define WINDOW_WIDTH 1280
+#define STEP 0.1
 
 struct Drawer {
     static Drawer* drawer;
@@ -34,4 +35,5 @@ struct Drawer {
 
     void draw_checker (int width, int height);
     void draw_rectangle (pair<float, float> dimensions, pair<float, float> pos);
+    void draw_circle (pair<float,float> center, float radius);
 };

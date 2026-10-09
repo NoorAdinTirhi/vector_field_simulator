@@ -1,6 +1,9 @@
 #include "include/map.hpp"
 #include "map_block.hpp"
+#include "unit.hpp"
 #include <memory>
+#include <random>
+#include <unordered_map>
 #include <utility>
 
 
@@ -14,6 +17,44 @@ node_map::~node_map() = default;
 void node_map::draw_map(){};
 
 void node_map::update_blocks(){};
+
+void node_map::randomize_units() {
+    std::random_device  rd;
+    std::mt19937 gen(rd());
+    std::uniform_int_distribution<int> distrib(1,100);
+
+    for (map_block* it : this->graph){
+        if (distrib(gen) > 70){
+            units.push_back(new unit(it));
+        };
+    };
+};
+
+void node_map::randomize_actions() {
+    std::random_device  rd;
+    std::mt19937 gen(rd());
+    std::uniform_int_distribution<int> distrib(1,100);
+    for (unit* unit : this->units){
+        if (unit->action_queue.back().current_state != STATIONARY) continue;
+        if (distrib(gen) > 95){
+            set<node*> neigbors = unit->pos->graph_node->neighbors;
+            vector<node*> neighbor_vector(neigbors.begin(), neigbors.end());
+            float scale =  static_cast<float>(neighbor_vector.size() - 1) / 100.0;
+            int chosen_neighbor_idx = distrib(gen) * scale;
+            node* chosen_neighbor = neighbor_vector[chosen_neighbor_idx];
+            unordered_map<node*, map_block*> mapping = map_block::node_block_map;
+            assert(mapping.contains(chosen_neighbor));
+
+            unit->action_queue.push(unit_action(MOVING, mapping[chosen_neighbor]));
+        };
+    };
+};
+
+void node_map::update_units() {
+    for (unit* it : this->units) {
+        it->update_unit();
+    };
+};
 
 pair <float, float> checker_map::get_pos (pair<int, int> coordinates){
     Drawer* drawer = Drawer::get();
@@ -57,14 +98,19 @@ checker_map::checker_map(int width, int height, float spacing_x, float spacing_y
 
     for (int i = 0; i < height; i++){
         for (int j = 0; j < width; j++){
-            if (j < width - 1 )
+            if (j < width - 1 ){
                 this->block_matrix[i][j]->graph_node->add_neighbor(1, this->block_matrix[i][j+1]->graph_node);
-
-            if (i < height - 1)
+                this->block_matrix[i][j+1]->graph_node->add_neighbor(1, this->block_matrix[i][j]->graph_node);
+            }
+            if (i < height - 1){
                 this->block_matrix[i][j]->graph_node->add_neighbor(1, this->block_matrix[i+1][j]->graph_node);
+                this->block_matrix[i+1][j]->graph_node->add_neighbor(1, this->block_matrix[i][j]->graph_node);
+            }
 
-            if (j < width - 1 and i < height - 1)
+            if (j < width - 1 and i < height - 1){
                 this->block_matrix[i][j]->graph_node->add_neighbor(1, this->block_matrix[i+1][j+1]->graph_node);
+                this->block_matrix[i+1][j+1]->graph_node->add_neighbor(1, this->block_matrix[i][j]->graph_node);
+            }
         };
     };
 };
@@ -80,6 +126,9 @@ void checker_map::update_blocks() {
                 rect_block* curr_block = new rect_block(new node(), curr_block_pos.first, curr_block_pos.second, curr_block_dimensions.first, curr_block_dimensions.second);
                 this->block_matrix[i].push_back(curr_block);
                 this->graph.push_back(curr_block);
+                map_block::node_block_map.insert({curr_block->graph_node, curr_block});
+
+                curr_block->name = format("({}.{})",i,j);
                 continue;
             };
             this->block_matrix[i][j]->update_block(curr_block_pos, curr_block_dimensions);            
@@ -90,5 +139,9 @@ void checker_map::update_blocks() {
 void checker_map::draw_map() {
     for(map_block* block: this->graph){
         block->draw_block();
+    };
+
+    for(unit* unit : this->units){
+        unit->draw_unit();
     };
 };

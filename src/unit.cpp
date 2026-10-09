@@ -1,4 +1,6 @@
 #include "include/unit.hpp"
+#include "drawer.hpp"
+#include <chrono>
 
 
 unit_action::unit_action() = default;
@@ -21,21 +23,51 @@ unit::~unit() = default;
 void unit::update_unit() {
     if (this->action_queue.size() == 0){
         this->action_queue.push(unit_action(STATIONARY));
+    }
+    assert(this->action_queue.size() != 0);
+
+    unit_action* curr_action = &this->action_queue.back();
+
+    if (curr_action->current_state == STATIONARY){
+        this->action_queue.pop();
         return;
     }
-    unit_action curr = this->action_queue.back();
-    this->action_queue.pop();
 
-    if (curr.current_state == MOVING) {
-        //TODO : there's some checks that need to be done here to mkae the game fun lol
-        this->pos = curr.destination;
+    if (curr_action->current_state == MOVING) {
+        curr_action->progress += 0.001;
+        if (curr_action->progress >= 1.0){
+            this->pos = curr_action->destination;
+            this->action_queue.pop();
+        }
+        return;
     }
 
-    if (curr.current_state == ATTACKING){
+    if (curr_action->current_state == ATTACKING){
         //TODO write som,ething herre
-        
     }
 }
 void unit::draw_unit() {
+    Drawer* drawer = Drawer::get();
+    pair<float, float> dims = this->pos->get_dimensions();
+    float radius = min(dims.first, dims.second)/4;
+    pair<float, float> center;
     
-}
+    unit_action curr_action = this->action_queue.back();
+    
+    if (curr_action.current_state == STATIONARY){
+        center = this->pos->get_center();        
+    }
+
+    if (curr_action.current_state == MOVING) {
+        pair<float, float> movement_vector;
+        movement_vector.first = curr_action.destination->get_center().first - this->pos->get_center().first;
+        movement_vector.second = curr_action.destination->get_center().second - this->pos->get_center().second;
+        pair<float, float> curr_pos_center = this->pos->get_center();
+        center = {curr_pos_center.first + movement_vector.first * curr_action.progress, curr_pos_center.second + movement_vector.second * curr_action.progress};
+
+        // cout << format("[%{}]", curr_action.progress * 100) << "drawing unit moving form " << std::format("{} to {}", this->pos->name, curr_action.destination->name) << " at " << std::format("({}.{})", center.first, center.second) << endl;
+    };
+
+    drawer->draw_circle(center, radius);
+    
+};

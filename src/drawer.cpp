@@ -3,6 +3,7 @@
 #include <SDL3/SDL_rect.h>
 #include <SDL3/SDL_render.h>
 
+#include <cmath>
 #include <string>
 #include <iostream>
 #include <format>
@@ -31,6 +32,21 @@ void Drawer::draw_rectangle(pair<float, float> dimensions, pair<float, float> po
     checker_block->x = pos.first;
     checker_block->y = pos.second;
 
-    SDL_SetRenderDrawColorFloat(gRenderer, 255, 0, 0, 255);
-    SDL_RenderRect(gRenderer, checker_block);
+    SDL_SetRenderDrawColorFloat(this->gRenderer, 255, 0, 0, 255);
+    SDL_RenderRect(this->gRenderer, checker_block);
 }
+
+
+void Drawer::draw_circle(pair<float, float> center, float radius) {
+    int y;
+    float step = STEP;
+    SDL_SetRenderDrawColorFloat(this->gRenderer, 255, 0, 0, 255);
+    for(float x = -radius; x < radius + step; x += step){
+        if (x > radius) {x = radius;};
+        y = sqrt(pow(radius,2) - pow(x,2));
+
+        SDL_RenderPoint(this->gRenderer, x + center.first, y + center.second);
+        SDL_RenderPoint(this->gRenderer, x + center.first, -y + center.second);
+
+    };
+};

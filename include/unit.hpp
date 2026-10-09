@@ -8,8 +8,8 @@ enum unit_state {STATIONARY, MOVING, ATTACKING};
 
 struct unit_action {
     unit_state current_state;
-
     map_block* destination;
+    float progress;
 
     unit_action();
     unit_action(unit_state current_state, map_block* destination = nullptr);

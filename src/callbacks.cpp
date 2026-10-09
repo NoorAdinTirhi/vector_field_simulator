@@ -14,7 +14,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv){
 
     Drawer::drawer = new Drawer;
     node_map::global_map = std::make_unique<checker_map>(2,10,0.1,0.1);
-
+    node_map::global_map.get()->randomize_units();
     return SDL_APP_CONTINUE;
 };
 
@@ -31,6 +31,9 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
 
 SDL_AppResult SDL_AppIterate(void *appstate) {
     Drawer* drawer = Drawer::get();
+
+    node_map::global_map.get()->update_units();
+    node_map::global_map.get()->randomize_actions();
 
     SDL_SetRenderDrawColor(drawer->gRenderer, 0, 0, 0, 255);
     SDL_RenderClear(drawer->gRenderer);
