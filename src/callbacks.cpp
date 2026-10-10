@@ -7,7 +7,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv){
     }
 
     Drawer::drawer = new Drawer;
-    node_map::global_map = std::make_unique<checker_map>(96,49,0,0);
+    node_map::global_map = std::make_unique<checker_map>(192,108,0,0);
     node_map::global_map.get()->randomize_units();
     return SDL_APP_CONTINUE;
 };

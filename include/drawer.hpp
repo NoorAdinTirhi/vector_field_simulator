@@ -22,8 +22,8 @@
 
 using namespace std;
 
-#define WINDOW_HEIGHT 1440
-#define WINDOW_WIDTH 2160
+#define WINDOW_HEIGHT 1080
+#define WINDOW_WIDTH 1920
 #define STEP 0.1
 #define MAX_THREADS 16
 #define HOVER "hover"
