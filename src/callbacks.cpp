@@ -20,7 +20,10 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
     Drawer* drawer = Drawer::get();
     Reader* reader = Reader::get();
 
-    if (reader->win_resized) node_map::global_map.get()->update_blocks();
+    if (reader->win_resized) {
+        reader->win_resized = false;
+        node_map::global_map.get()->update_blocks();
+    }
     
     node_map::global_map.get()->update_units();
     node_map::global_map.get()->randomize_actions();
