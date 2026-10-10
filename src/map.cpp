@@ -1,11 +1,6 @@
 #include "include/map.hpp"
-#include "map_block.hpp"
-#include "unit.hpp"
-#include <memory>
-#include <random>
-#include <unordered_map>
-#include <utility>
-
+#include "drawer.hpp"
+#include <omp.h>
 
 std::unique_ptr<node_map> node_map::global_map = nullptr;
 
@@ -23,9 +18,16 @@ void node_map::randomize_units() {
     std::mt19937 gen(rd());
     std::uniform_int_distribution<int> distrib(1,100);
 
+    int max_threads = omp_get_num_procs();
+    omp_set_num_threads(MAX_THREADS);
+    #pragma omp parallel for
     for (map_block* it : this->graph){
         if (distrib(gen) > 70){
-            units.push_back(new unit(it));
+            unit* new_unit = new unit(it);
+            #pragma omp critical
+            {
+            units.push_back(new_unit);
+            }
         };
     };
 };
@@ -34,24 +36,30 @@ void node_map::randomize_actions() {
     std::random_device  rd;
     std::mt19937 gen(rd());
     std::uniform_int_distribution<int> distrib(1,100);
-    for (unit* unit : this->units){
+    int max_threads = omp_get_num_procs();
+    omp_set_num_threads(MAX_THREADS);
+    #pragma omp parallel for
+    for (int i = 0; i < this->units.size(); i++){
+        unit* unit = this->units[i];
         if (unit->action_queue.back().current_state != STATIONARY) continue;
         if (distrib(gen) > 95){
             set<node*> neigbors = unit->pos->graph_node->neighbors;
             vector<node*> neighbor_vector(neigbors.begin(), neigbors.end());
             float scale =  static_cast<float>(neighbor_vector.size() - 1) / 100.0;
-            int chosen_neighbor_idx = distrib(gen) * scale;
+            int chosen_neighbor_idx = std::round(distrib(gen) * scale);
             node* chosen_neighbor = neighbor_vector[chosen_neighbor_idx];
             unordered_map<node*, map_block*> mapping = map_block::node_block_map;
             assert(mapping.contains(chosen_neighbor));
-
             unit->action_queue.push(unit_action(MOVING, mapping[chosen_neighbor]));
         };
     };
 };
 
 void node_map::update_units() {
-    for (unit* it : this->units) {
+    omp_set_num_threads(MAX_THREADS);
+    #pragma omp parallel for
+    for (int i = 0; i < this->units.size(); i++) {
+        unit* it = this->units[i];
         it->update_unit();
     };
 };
@@ -110,6 +118,9 @@ checker_map::checker_map(int width, int height, float spacing_x, float spacing_y
             if (j < width - 1 and i < height - 1){
                 this->block_matrix[i][j]->graph_node->add_neighbor(1, this->block_matrix[i+1][j+1]->graph_node);
                 this->block_matrix[i+1][j+1]->graph_node->add_neighbor(1, this->block_matrix[i][j]->graph_node);
+                
+                this->block_matrix[i][j+1]->graph_node->add_neighbor(1, this->block_matrix[i+1][j]->graph_node);
+                this->block_matrix[i+1][j]->graph_node->add_neighbor(1, this->block_matrix[i][j+1]->graph_node);
             }
         };
     };
@@ -119,14 +130,18 @@ checker_map::~checker_map() = default;
 
 void checker_map::update_blocks() {
     pair<float, float> curr_block_dimensions = this->get_dim();
+
     for (int i = 0; i < height; i++){
         for (int j = 0; j < width; j++) {
             pair <float, float> curr_block_pos = this->get_pos({j, i});
             if (this->block_matrix[i].size() == j){
                 rect_block* curr_block = new rect_block(new node(), curr_block_pos.first, curr_block_pos.second, curr_block_dimensions.first, curr_block_dimensions.second);
+                // #pragma omp critical
+                // {
                 this->block_matrix[i].push_back(curr_block);
                 this->graph.push_back(curr_block);
                 map_block::node_block_map.insert({curr_block->graph_node, curr_block});
+                // }
 
                 curr_block->name = format("({}.{})",i,j);
                 continue;
@@ -137,11 +152,16 @@ void checker_map::update_blocks() {
 };
 
 void checker_map::draw_map() {
-    for(map_block* block: this->graph){
+    omp_set_num_threads(MAX_THREADS);
+    // #pragma omp parallel for
+    for(int i = 0; i < this->graph.size(); i++){
+        map_block* block = this->graph[i];
         block->draw_block();
     };
 
-    for(unit* unit : this->units){
+    // #pragma omp parallel for
+    for(int i = 0; i < this->units.size(); i++){
+        unit* unit = this->units[i];
         unit->draw_unit();
     };
 };

@@ -7,15 +7,20 @@
 #include "SDL3/SDL.h"
 #include "SDL3/SDL_main.h"
 #include "SDL3/SDL_video.h"
+#include <SDL3/SDL_log.h>
+#include <SDL3/SDL_rect.h>
+#include <SDL3/SDL_render.h>
 
 #include <utility>
 #include <assert.h>
+#include <omp.h>
 
 using namespace std;
 
 #define WINDOW_HEIGHT 720
 #define WINDOW_WIDTH 1280
 #define STEP 0.1
+#define MAX_THREADS 16
 
 struct Drawer {
     static Drawer* drawer;

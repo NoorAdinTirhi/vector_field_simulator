@@ -13,6 +13,7 @@ option(FLG_BUILD_TESTS "Build the test suite" ON)
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}")
 
+find_package(OpenMP REQUIRED COMPONENTS CXX)
 find_package(SDL3 CONFIG REQUIRED)
 
 file(GLOB_RECURSE FLG_SOURCES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/src/*.cpp")
@@ -29,7 +30,7 @@ add_executable(${PROJECT_NAME}
     ${FLG_HEADERS}
 )
 
-target_link_libraries(${PROJECT_NAME} PRIVATE SDL3::SDL3)
+target_link_libraries(${PROJECT_NAME} PRIVATE SDL3::SDL3 OpenMP::OpenMP_CXX)
 
 target_include_directories(${PROJECT_NAME} PRIVATE
     "${CMAKE_SOURCE_DIR}"

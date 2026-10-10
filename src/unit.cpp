@@ -34,7 +34,7 @@ void unit::update_unit() {
     }
 
     if (curr_action->current_state == MOVING) {
-        curr_action->progress += 0.001;
+        curr_action->progress += 0.33;
         if (curr_action->progress >= 1.0){
             this->pos = curr_action->destination;
             this->action_queue.pop();
