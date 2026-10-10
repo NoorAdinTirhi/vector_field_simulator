@@ -2,6 +2,7 @@
 //this object will draw all the representations for game internals
 #pragma once
 
+#include <SDL3/SDL_pixels.h>
 #include <SDL3_image/SDL_image.h>
 
 #include "SDL3/SDL.h"
@@ -10,27 +11,30 @@
 #include <SDL3/SDL_log.h>
 #include <SDL3/SDL_rect.h>
 #include <SDL3/SDL_render.h>
+#include <SDL3/SDL_pixels.h>
 
+#include <unordered_map>
 #include <utility>
+#include <string>
 #include <assert.h>
 #include <omp.h>
+#include <cmath>
 
 using namespace std;
 
-#define WINDOW_HEIGHT 720
-#define WINDOW_WIDTH 1280
+#define WINDOW_HEIGHT 1440
+#define WINDOW_WIDTH 2160
 #define STEP 0.1
 #define MAX_THREADS 16
+#define HOVER "hover"
 
 struct Drawer {
     static Drawer* drawer;
 
     SDL_Window* gWindow{ nullptr };
     SDL_Renderer* gRenderer { nullptr };
-    
-    // node_map map;
-    // unordered_map <LTexture*, node> places;
-    // unordered_map <LTexture*, unit> units;
+
+    unordered_map<string, SDL_Color> team_colors;
 
 
     Drawer();
@@ -39,6 +43,7 @@ struct Drawer {
     static Drawer* get();
 
     void draw_checker (int width, int height);
-    void draw_rectangle (pair<float, float> dimensions, pair<float, float> pos);
-    void draw_circle (pair<float,float> center, float radius);
+    void draw_rectangle (pair<float, float> dimensions, pair<float, float> pos, string team);
+    void draw_circle (pair<float,float> center, float radius, string team);
+    void init_colors_map();
 };

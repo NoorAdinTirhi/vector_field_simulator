@@ -1,6 +1,4 @@
 #include "include/map.hpp"
-#include "drawer.hpp"
-#include <omp.h>
 
 std::unique_ptr<node_map> node_map::global_map = nullptr;
 

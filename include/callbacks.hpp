@@ -6,3 +6,4 @@
 
 #include "include/map.hpp"
 #include "include/drawer.hpp"
+#include "include/reader.hpp"

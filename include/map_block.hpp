@@ -5,6 +5,7 @@
 #include "node.hpp"
 #include "drawer.hpp"
 #include <utility>
+#include <reader.hpp>
 
 //this is the object that will handle visualisation of nodes
 // mainly the position and shape of the node
@@ -24,6 +25,7 @@ struct map_block {
     virtual void update_block(pair<float, float> coordindates, pair<float, float> dimensions);
     virtual pair<float, float> get_center();
     virtual pair<float, float> get_dimensions();
+    virtual bool is_being_hovered();
 };
 
 
@@ -38,4 +40,5 @@ struct rect_block : map_block {
     void update_block(pair<float, float> coordindates, pair<float, float> dimensions) override;
     pair<float, float> get_center() override;
     pair<float, float> get_dimensions() override;
+    bool is_being_hovered() override;
 };

@@ -1,7 +1,9 @@
 #pragma once
 
-#include "include/map_block.hpp"
+#include "map_block.hpp"
 #include <queue>
+#include <cmath>
+#include <reader.hpp>
 
 enum unit_state {STATIONARY, MOVING, ATTACKING};
 
@@ -25,4 +27,5 @@ struct unit {
 
     void update_unit();
     void draw_unit();
+    bool is_being_hovered(pair<float, float> center, float radius);
 };

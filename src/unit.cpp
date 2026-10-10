@@ -1,6 +1,4 @@
 #include "include/unit.hpp"
-#include "drawer.hpp"
-#include <chrono>
 
 
 unit_action::unit_action() = default;
@@ -34,7 +32,7 @@ void unit::update_unit() {
     }
 
     if (curr_action->current_state == MOVING) {
-        curr_action->progress += 0.33;
+        curr_action->progress += 0.2;
         if (curr_action->progress >= 1.0){
             this->pos = curr_action->destination;
             this->action_queue.pop();
@@ -67,7 +65,16 @@ void unit::draw_unit() {
 
         // cout << format("[%{}]", curr_action.progress * 100) << "drawing unit moving form " << std::format("{} to {}", this->pos->name, curr_action.destination->name) << " at " << std::format("({}.{})", center.first, center.second) << endl;
     };
+    string team = "";
+    if (is_being_hovered(center, radius)) team = HOVER;
+    drawer->draw_circle(center, radius, team);
+};
 
-    drawer->draw_circle(center, radius);
+bool unit::is_being_hovered(pair<float, float> center,  float radius) {
+    Reader* reader = Reader::get();
+    pair<float, float> mouse_pos = reader->mouse_position;
+
+    float distance = pow(center.first - mouse_pos.first, 2) + pow(center.second - mouse_pos.second, 2);
     
+    return distance < pow(radius,2);
 };

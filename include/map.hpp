@@ -7,6 +7,7 @@
 #include <memory>
 #include <assert.h>
 #include <random>
+#include <format>
 #include <omp.h>
 #include "map_block.hpp"
 #include "drawer.hpp"

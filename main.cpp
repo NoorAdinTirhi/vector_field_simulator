@@ -1,6 +1,3 @@
-#include <stdlib.h>
-#include <stdio.h>
-#include <iostream>
 #include "include/definitions.hpp"
 
 // int main () {
