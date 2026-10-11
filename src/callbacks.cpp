@@ -1,4 +1,13 @@
 #include "include/callbacks.hpp"
+#include <SDL3/SDL_timer.h>
+
+
+
+Uint32 update_map(void *userdata, SDL_TimerID timer_id, Uint32 interval) {
+    node_map::global_map.get()->update_units();
+    node_map::global_map.get()->randomize_actions();
+    return interval;
+};
 
 SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv){
     if (!SDL_Init(SDL_INIT_VIDEO)) {
@@ -7,8 +16,10 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv){
     }
 
     Drawer::drawer = new Drawer;
-    node_map::global_map = std::make_unique<checker_map>(192,108,0,0);
+    node_map::global_map = std::make_unique<checker_map>(32,18,0,0);
     node_map::global_map.get()->randomize_units();
+
+    SDL_TimerID timerID = SDL_AddTimer(50, update_map, NULL);
     return SDL_APP_CONTINUE;
 };
 
@@ -25,8 +36,7 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
         node_map::global_map.get()->update_blocks();
     }
     
-    node_map::global_map.get()->update_units();
-    node_map::global_map.get()->randomize_actions();
+    
 
     SDL_SetRenderDrawColor(drawer->gRenderer, 0, 0, 0, 255);
     SDL_RenderClear(drawer->gRenderer);
