@@ -50,7 +50,9 @@ void unit::draw_unit() {
     float radius = min(dims.first, dims.second)/4;
     pair<float, float> center;
     
-    unit_action curr_action = this->action_queue.back();
+    unit_action curr_action;
+    if (this->action_queue.size() != 0) curr_action = this->action_queue.back();
+    else curr_action = unit_action(STATIONARY, nullptr);
     
     if (curr_action.current_state == STATIONARY){
         center = this->pos->get_center();        

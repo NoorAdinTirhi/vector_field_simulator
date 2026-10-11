@@ -15,8 +15,6 @@ void node_map::randomize_units() {
     std::random_device  rd;
     std::mt19937 gen(rd());
     std::uniform_int_distribution<int> distrib(1,100);
-
-    int max_threads = omp_get_num_procs();
     omp_set_num_threads(MAX_THREADS);
     #pragma omp parallel for
     for (map_block* it : this->graph){
@@ -34,12 +32,11 @@ void node_map::randomize_actions() {
     std::random_device  rd;
     std::mt19937 gen(rd());
     std::uniform_int_distribution<int> distrib(1,100);
-    int max_threads = omp_get_num_procs();
     omp_set_num_threads(MAX_THREADS);
     #pragma omp parallel for
     for (int i = 0; i < this->units.size(); i++){
         unit* unit = this->units[i];
-        if (unit->action_queue.back().current_state != STATIONARY) continue;
+        if (unit->action_queue.size() > 0 and unit->action_queue.back().current_state != STATIONARY) continue;
         if (distrib(gen) > 95){
             set<node*> neigbors = unit->pos->graph_node->neighbors;
             vector<node*> neighbor_vector(neigbors.begin(), neigbors.end());
