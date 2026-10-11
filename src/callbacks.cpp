@@ -31,7 +31,7 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
     SDL_SetRenderDrawColor(drawer->gRenderer, 0, 0, 0, 255);
     SDL_RenderClear(drawer->gRenderer);
 
-    node_map::global_map.get()->draw_map();
+    node_map::global_map.get()->draw();
 
     SDL_RenderPresent(drawer->gRenderer);
 

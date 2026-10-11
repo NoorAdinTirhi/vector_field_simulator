@@ -7,7 +7,7 @@ node_map::node_map() = default;
 node_map::~node_map() = default;
 
 
-void node_map::draw_map(){};
+void node_map::draw(){assert(false);};
 
 void node_map::update_blocks(){};
 
@@ -19,10 +19,13 @@ void node_map::randomize_units() {
     #pragma omp parallel for
     for (map_block* it : this->graph){
         if (distrib(gen) > 70){
-            unit* new_unit = new unit(it);
+            unit* new_unit = new unit(it->graph_node);
+            model* new_model = new model();
+            new_model->my_unit = new_unit;
             #pragma omp critical
             {
-            units.push_back(new_unit);
+            models.push_back(new_model);
+            unit_model_map[new_unit] = new_model;
             }
         };
     };
@@ -34,18 +37,16 @@ void node_map::randomize_actions() {
     std::uniform_int_distribution<int> distrib(1,100);
     omp_set_num_threads(MAX_THREADS);
     #pragma omp parallel for
-    for (int i = 0; i < this->units.size(); i++){
-        unit* unit = this->units[i];
+    for (int i = 0; i < this->models.size(); i++){
+        unit* unit = this->models[i]->my_unit;
         if (unit->action_queue.size() > 0 and unit->action_queue.back().current_state != STATIONARY) continue;
         if (distrib(gen) > 95){
-            set<node*> neigbors = unit->pos->graph_node->neighbors;
+            set<node*> neigbors = unit->pos->neighbors;
             vector<node*> neighbor_vector(neigbors.begin(), neigbors.end());
             float scale =  static_cast<float>(neighbor_vector.size() - 1) / 100.0;
             int chosen_neighbor_idx = std::round(distrib(gen) * scale);
-            node* chosen_neighbor = neighbor_vector[chosen_neighbor_idx];
-            unordered_map<node*, map_block*> mapping = map_block::node_block_map;
-            assert(mapping.contains(chosen_neighbor));
-            unit->action_queue.push(unit_action(MOVING, mapping[chosen_neighbor]));
+            node* chosen_neighbor = neighbor_vector[chosen_neighbor_idx];;
+            unit->action_queue.push(unit_action(MOVING, chosen_neighbor));
         };
     };
 };
@@ -53,11 +54,21 @@ void node_map::randomize_actions() {
 void node_map::update_units() {
     omp_set_num_threads(MAX_THREADS);
     #pragma omp parallel for
-    for (int i = 0; i < this->units.size(); i++) {
-        unit* it = this->units[i];
+    for (int i = 0; i < this->models.size(); i++) {
+        unit* it = this->models[i]->my_unit;
         it->update_unit();
     };
 };
+
+map_block* node_map::get_map_block(node* node) {
+    assert(this->node_block_map.contains(node));
+    return this->node_block_map[node];
+};
+
+model* node_map::get_model(unit* unit){
+    assert(this->unit_model_map.contains(unit));
+    return this->unit_model_map[unit];
+}
 
 pair <float, float> checker_map::get_pos (pair<int, int> coordinates){
     Drawer* drawer = Drawer::get();
@@ -74,7 +85,7 @@ pair <float, float> checker_map::get_pos (pair<int, int> coordinates){
     return pair<float, float>{x,y};
 };
 
-pair <float, float> checker_map::get_dim (){
+pair <float, float> checker_map::get_dimensions (){
     Drawer* drawer = Drawer::get();
     int window_height;
     int window_width;
@@ -124,7 +135,7 @@ checker_map::checker_map(int width, int height, float spacing_x, float spacing_y
 checker_map::~checker_map() = default;
 
 void checker_map::update_blocks() {
-    pair<float, float> curr_block_dimensions = this->get_dim();
+    pair<float, float> curr_block_dimensions = this->get_dimensions();
 
     for (int i = 0; i < height; i++){
         for (int j = 0; j < width; j++) {
@@ -135,7 +146,7 @@ void checker_map::update_blocks() {
                 // {
                 this->block_matrix[i].push_back(curr_block);
                 this->graph.push_back(curr_block);
-                map_block::node_block_map.insert({curr_block->graph_node, curr_block});
+                this->node_block_map.insert({curr_block->graph_node, curr_block});
                 // }
 
                 curr_block->name = format("({}.{})",i,j);
@@ -146,17 +157,18 @@ void checker_map::update_blocks() {
     };
 };
 
-void checker_map::draw_map() {
+void checker_map::draw() {
     omp_set_num_threads(MAX_THREADS);
     // #pragma omp parallel for
     for(int i = 0; i < this->graph.size(); i++){
         map_block* block = this->graph[i];
-        block->draw_block();
+        block->draw();
     };
 
     // #pragma omp parallel for
-    for(int i = 0; i < this->units.size(); i++){
-        unit* unit = this->units[i];
-        unit->draw_unit();
+    //TODO: this can just iterate over the models instead of the units
+    for(int i = 0; i < this->models.size(); i++){
+        unit* unit = this->models[i]->my_unit;
+        this->get_model(unit)->draw();
     };
 };

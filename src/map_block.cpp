@@ -1,13 +1,12 @@
 #include "include/map_block.hpp"
 
-unordered_map<node*, map_block*>  map_block::node_block_map;
-
 map_block::map_block(node* graph_node, float x, float y) 
     : graph_node(graph_node), pos{x,y}{
-
 };
 
-void map_block::draw_block() { assert(false); };
+map_block::~map_block() = default;
+
+void map_block::draw() { assert(false); };
 
 void map_block::update_block(){assert(false);};
 void map_block::update_block(pair<float, float> coordinates, pair<float, float> dimensions){assert(false);};
@@ -20,7 +19,9 @@ rect_block::rect_block(node* graph_node, float x, float y, float width, float he
 
 };
 
-void rect_block::draw_block() {
+rect_block::~rect_block() = default;
+
+void rect_block::draw() {
     Drawer* drawer = Drawer::get();
 
     string team = "";

@@ -21,12 +21,12 @@ Drawer* Drawer::get() {
 };
 
 void Drawer::draw_rectangle(pair<float, float> dimensions, pair<float, float> pos, string team) {
-    SDL_FRect* checker_block = new SDL_FRect;
+    SDL_FRect checker_block = SDL_FRect();
     
-    checker_block->w = dimensions.first;
-    checker_block->h = dimensions.second;
-    checker_block->x = pos.first;
-    checker_block->y = pos.second;
+    checker_block.w = dimensions.first;
+    checker_block.h = dimensions.second;
+    checker_block.x = pos.first;
+    checker_block.y = pos.second;
 
     SDL_Color color = SDL_Color(255,0,0,255);
     assert (this->team_colors.contains(team));
@@ -35,17 +35,19 @@ void Drawer::draw_rectangle(pair<float, float> dimensions, pair<float, float> po
     #pragma omp critical
     {
     SDL_SetRenderDrawColorFloat(this->gRenderer, color.r, color.g, color.b, color.a);
-    SDL_RenderRect(this->gRenderer, checker_block);
+    SDL_RenderRect(this->gRenderer, &checker_block);
     }
+
 }
 
 
 void Drawer::draw_circle(pair<float, float> center, float radius, string team) {
     int y;
     float step = STEP;
-    SDL_Color color = SDL_Color(255,0,0,255);
+    SDL_Color color;
     assert (this->team_colors.contains(team));
     color = this->team_colors[team];
+    
     SDL_SetRenderDrawColorFloat(this->gRenderer, color.r, color.g, color.b, color.a);
 
     for(float x = -radius; x < radius + step; x += step){
