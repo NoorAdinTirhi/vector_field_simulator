@@ -1,13 +1,22 @@
 #include "include/drawer.hpp"
+#include <SDL3/SDL_render.h>
+#include <SDL3/SDL_video.h>
+#include <SDL3_ttf/SDL_ttf.h>
 
 Drawer* Drawer::drawer = nullptr;
 
 Drawer::Drawer() {
     bool sdl_init_result = SDL_CreateWindowAndRenderer("front line game", WINDOW_WIDTH, WINDOW_HEIGHT, SDL_WINDOW_RESIZABLE, &this->gWindow, &this->gRenderer);
-    
     assert (sdl_init_result);
-    // SDL_SetWindowFullscreen(gWindow, true);
+    this->text_engine = TTF_CreateRendererTextEngine(this->gRenderer);
     this->init_colors_map();
+};
+
+
+Drawer::~Drawer() {
+    TTF_DestroyRendererTextEngine(this->text_engine);
+    SDL_DestroyRenderer(this->gRenderer);
+    SDL_DestroyWindow(this->gWindow);
 };
 
 
@@ -66,4 +75,18 @@ void Drawer::draw_circle(pair<float, float> center, float radius, string team) {
 void Drawer::init_colors_map() {
     this->team_colors.insert({"", SDL_Color(255,0,0,255)});
     this->team_colors.insert({HOVER, SDL_Color(0,255,255,255)});
+};
+
+void Drawer::drawText(string text, float font_size, pair<float, float> pos) {
+    TTF_Init();
+    TTF_Font *font = TTF_OpenFont("font.ttf", font_size);
+
+    TTF_Text *sdl_text = TTF_CreateText(text_engine, font, text.c_str(), 0);
+
+    TTF_DrawRendererText(sdl_text, pos.first, pos.second);
+
+    TTF_DestroyText(sdl_text);
+    TTF_CloseFont(font);
+    TTF_Quit();
+
 };

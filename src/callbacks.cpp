@@ -16,7 +16,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv){
     }
 
     Drawer::drawer = new Drawer;
-    node_map::global_map = std::make_unique<checker_map>(32,18,0,0);
+    node_map::global_map = std::make_unique<checker_map>(192,108,0,0);
     node_map::global_map.get()->randomize_units();
 
     SDL_TimerID timerID = SDL_AddTimer(50, update_map, NULL);
@@ -24,7 +24,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv){
 };
 
 SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
-    return Reader::get()->pollEvents(appstate, event);
+    return Reader::get()->poll_events(appstate, event);
 };
 
 SDL_AppResult SDL_AppIterate(void *appstate) {
@@ -35,8 +35,6 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
         reader->win_resized = false;
         node_map::global_map.get()->update_blocks();
     }
-    
-    
 
     SDL_SetRenderDrawColor(drawer->gRenderer, 0, 0, 0, 255);
     SDL_RenderClear(drawer->gRenderer);

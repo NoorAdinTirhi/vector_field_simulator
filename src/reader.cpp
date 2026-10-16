@@ -13,7 +13,7 @@ Reader* Reader::get() {
     return reader;
 };
 
-SDL_AppResult Reader::pollEvents(void *appstate, SDL_Event *event) {
+SDL_AppResult Reader::poll_events(void *appstate, SDL_Event *event) {
     if (event->type == SDL_EVENT_QUIT) {
         return SDL_APP_SUCCESS; // Safely clean up and exit
     }

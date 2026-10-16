@@ -12,6 +12,7 @@
 #include <SDL3/SDL_rect.h>
 #include <SDL3/SDL_render.h>
 #include <SDL3/SDL_pixels.h>
+#include <SDL3_ttf/SDL_ttf.h>
 
 #include <unordered_map>
 #include <utility>
@@ -33,6 +34,7 @@ struct Drawer {
 
     SDL_Window* gWindow{ nullptr };
     SDL_Renderer* gRenderer { nullptr };
+    TTF_TextEngine* text_engine;
 
     unordered_map<string, SDL_Color> team_colors;
 
@@ -46,4 +48,5 @@ struct Drawer {
     void draw_rectangle (pair<float, float> dimensions, pair<float, float> pos, string team);
     void draw_circle (pair<float,float> center, float radius, string team);
     void init_colors_map();
+    void drawText(string text, float font_size, pair<float, float> pos);
 };

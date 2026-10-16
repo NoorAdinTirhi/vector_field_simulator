@@ -17,5 +17,6 @@ struct Reader {
 
     static Reader* get();
 
-    SDL_AppResult pollEvents(void *appstate, SDL_Event *event);
+    SDL_AppResult poll_events(void *appstate, SDL_Event *event);
+    void register_events();
 };

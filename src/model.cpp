@@ -5,9 +5,6 @@ model::~model() = default;
 
 void model::draw() {
     Drawer* drawer = Drawer::get();
-    node_map* global_map = node_map::global_map.get();
-
-    map_block* my_map_block = global_map->get_map_block(this->my_unit->pos);
     pair<float, float> center = this->get_center();
     float radius = this->get_radius();
     //TODO: implement teams
@@ -21,9 +18,8 @@ bool model::is_being_hovered() {
     Reader* reader = Reader::get();
     pair<float, float> mouse_pos = reader->mouse_position;
     float radius = this->get_radius();
-    pair <float, float> center;
+    pair<float, float> center = this->get_center();
     float distance = pow(center.first - mouse_pos.first, 2) + pow(center.second - mouse_pos.second, 2);
-    
     return distance < pow(radius,2);
 };
 
