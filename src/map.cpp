@@ -86,13 +86,12 @@ pair <float, float> checker_map::get_pos (pair<int, int> coordinates){
 };
 
 pair <float, float> checker_map::get_dimensions (){
+    //TODO : use API from drawer
     Drawer* drawer = Drawer::get();
-    int window_height;
-    int window_width;
-    SDL_GetWindowSize(drawer->gWindow, &window_width, &window_height);
+    pair<float, float> window_dims = drawer->get_window_size();
 
-    float single_pos_width = window_width * ((1 - this->spacing_x)/(this->width + this->spacing_x));
-    float single_pos_height =  window_height * ((1 - this->spacing_y)/(this->height + this->spacing_y));
+    float single_pos_width = window_dims.first * ((1 - this->spacing_x)/(this->width + this->spacing_x));
+    float single_pos_height =  window_dims.second * ((1 - this->spacing_y)/(this->height + this->spacing_y));
 
     return pair<float, float>{single_pos_width, single_pos_height};
 };

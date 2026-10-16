@@ -90,3 +90,10 @@ void Drawer::drawText(string text, float font_size, pair<float, float> pos) {
     TTF_Quit();
 
 };
+
+pair<float, float> Drawer::get_window_size() {
+    int window_height;
+    int window_width;
+    SDL_GetWindowSize(this->gWindow, &window_width, &window_height);
+    return {window_width, window_height};
+};

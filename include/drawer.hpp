@@ -20,6 +20,7 @@
 #include <assert.h>
 #include <omp.h>
 #include <cmath>
+#include <utility>
 
 using namespace std;
 
@@ -49,4 +50,5 @@ struct Drawer {
     void draw_circle (pair<float,float> center, float radius, string team);
     void init_colors_map();
     void drawText(string text, float font_size, pair<float, float> pos);
+    pair<float, float> get_window_size();
 };
