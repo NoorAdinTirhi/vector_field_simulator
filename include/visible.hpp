@@ -1,5 +1,6 @@
 #pragma once
-
+#include "drawer.hpp"
+#include "reader.hpp"
 #include <utility>
 #include <assert.h>
 
@@ -11,6 +12,7 @@ enum class shape {
 };
 
 struct visible {
+    shape curr_shape;
     virtual ~visible() = default;
 
     virtual void draw();

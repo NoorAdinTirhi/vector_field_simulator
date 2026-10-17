@@ -9,7 +9,7 @@
 #include "visible.hpp"
 
 //this is the object that will handle visualisation of nodes
-// mainly the position and shape of the node
+// mainly the position and curr_shape of the node
 
 struct map_block : visible {
     node* graph_node;
@@ -19,12 +19,11 @@ struct map_block : visible {
     map_block(node* graph_node, float x, float y);
     ~map_block();
 
-    virtual void draw() override;
     virtual void update_block();
     virtual void update_block(pair<float, float> coordindates, pair<float, float> dimensions);
+    virtual pair<float, float> get_pos() override;
     virtual pair<float, float> get_center() override;
     virtual pair<float, float> get_dimensions() override;
-    virtual bool is_being_hovered() override;
 };
 
 
@@ -34,9 +33,8 @@ struct rect_block : map_block {
     rect_block (node* graph_node, float x, float y, float width, float height);
     ~rect_block();
 
-    void draw() override;
     void update_block(pair<float, float> coordindates, pair<float, float> dimensions) override;
+    pair<float, float> get_pos() override;
     pair<float, float> get_center() override;
     pair<float, float> get_dimensions() override;
-    bool is_being_hovered() override;
 };

@@ -62,7 +62,6 @@ void pane::draw() {
     pair<float, float> my_dimensions = this->get_dimensions();
 
     string team = "";
-    //TODO:implement a general draw() and is_being_hovered() that works depending on the visible::shape
     // this->is_being_hovered()
     
     drawer->draw_rectangle(this->get_dimensions(), this->get_pos(), team);

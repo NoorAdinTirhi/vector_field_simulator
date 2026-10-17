@@ -1,4 +1,5 @@
 #include "include/map.hpp"
+#include "visible.hpp"
 
 std::unique_ptr<node_map> node_map::global_map = nullptr;
 
@@ -22,6 +23,7 @@ void node_map::randomize_units() {
             unit* new_unit = new unit(it->graph_node);
             model* new_model = new model();
             new_model->my_unit = new_unit;
+            new_model->curr_shape = shape::CIRCLE;
             #pragma omp critical
             {
             models.push_back(new_model);
@@ -86,7 +88,6 @@ pair <float, float> checker_map::get_pos (pair<int, int> coordinates){
 };
 
 pair <float, float> checker_map::get_dimensions (){
-    //TODO : use API from drawer
     Drawer* drawer = Drawer::get();
     pair<float, float> window_dims = drawer->get_window_size();
 
@@ -149,6 +150,7 @@ void checker_map::update_blocks() {
                 // }
 
                 curr_block->name = format("({}.{})",i,j);
+                curr_block->curr_shape = shape::RECTANGLE;
                 continue;
             };
             this->block_matrix[i][j]->update_block(curr_block_pos, curr_block_dimensions);            
@@ -165,9 +167,8 @@ void checker_map::draw() {
     };
 
     // #pragma omp parallel for
-    //TODO: this can just iterate over the models instead of the units
     for(int i = 0; i < this->models.size(); i++){
-        unit* unit = this->models[i]->my_unit;
-        this->get_model(unit)->draw();
+        model* curr_model = this->models[i];
+        curr_model->draw();
     };
 };
