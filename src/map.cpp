@@ -72,27 +72,25 @@ model* node_map::get_model(unit* unit){
     return this->unit_model_map[unit];
 }
 
-pair <float, float> checker_map::get_pos (pair<int, int> coordinates){
-    Drawer* drawer = Drawer::get();
-    int window_height;
-    int window_width;
-    SDL_GetWindowSize(drawer->gWindow, &window_width, &window_height);
 
-    float single_pos_width = window_width * ((1 - this->spacing_x)/(this->width + this->spacing_x));
-    float single_pos_height =  window_height * ((1 - this->spacing_y)/(this->height + this->spacing_y));
+pair <float, float> checker_map::get_box_pos (pair<int, int> coordinates){
+    pair<float, float> full_map_dims = this->get_dimensions();
+    pair<float, float> full_map_pos = this->get_pos();
 
-    float x = coordinates.first * single_pos_width + (coordinates.first + 1) * single_pos_width * this->spacing_x;
-    float y = coordinates.second * single_pos_height + (coordinates.second + 1) * single_pos_height * this->spacing_y;
+    float single_pos_width = full_map_dims.first * ((1 - this->spacing_x)/(this->width + this->spacing_x));
+    float single_pos_height =  full_map_dims.second * ((1 - this->spacing_y)/(this->height + this->spacing_y));
+
+    float x = full_map_pos.first + coordinates.first * single_pos_width + (coordinates.first + 1) * single_pos_width * this->spacing_x;
+    float y = full_map_pos.second + coordinates.second * single_pos_height + (coordinates.second + 1) * single_pos_height * this->spacing_y;
     
     return pair<float, float>{x,y};
 };
 
-pair <float, float> checker_map::get_dimensions (){
-    Drawer* drawer = Drawer::get();
-    pair<float, float> window_dims = drawer->get_window_size();
+pair <float, float> checker_map::get_box_dimensions (){
+    pair<float, float> full_map_dims = get_dimensions();
 
-    float single_pos_width = window_dims.first * ((1 - this->spacing_x)/(this->width + this->spacing_x));
-    float single_pos_height =  window_dims.second * ((1 - this->spacing_y)/(this->height + this->spacing_y));
+    float single_pos_width = full_map_dims.first * ((1 - this->spacing_x)/(this->width + this->spacing_x));
+    float single_pos_height =  full_map_dims.second * ((1 - this->spacing_y)/(this->height + this->spacing_y));
 
     return pair<float, float>{single_pos_width, single_pos_height};
 };
@@ -135,11 +133,11 @@ checker_map::checker_map(int width, int height, float spacing_x, float spacing_y
 checker_map::~checker_map() = default;
 
 void checker_map::update_blocks() {
-    pair<float, float> curr_block_dimensions = this->get_dimensions();
+    pair<float, float> curr_block_dimensions = this->get_box_dimensions();
 
     for (int i = 0; i < height; i++){
         for (int j = 0; j < width; j++) {
-            pair <float, float> curr_block_pos = this->get_pos({j, i});
+            pair <float, float> curr_block_pos = this->get_box_pos({j, i});
             if (this->block_matrix[i].size() == j){
                 rect_block* curr_block = new rect_block(new node(), curr_block_pos.first, curr_block_pos.second, curr_block_dimensions.first, curr_block_dimensions.second);
                 // #pragma omp critical

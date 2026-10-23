@@ -11,7 +11,7 @@ void    visible::draw(){
     if (this->curr_shape == shape::CIRCLE){
         drawer->draw_circle(this->get_center(), this->get_radius(), team);
         return;
-    }
+    };
 };
 
 bool    visible::is_being_hovered(){

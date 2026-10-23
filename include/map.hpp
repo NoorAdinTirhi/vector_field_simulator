@@ -10,12 +10,12 @@
 #include <omp.h>
 #include "map_block.hpp"
 #include "unit.hpp"
-#include "visible.hpp"
 #include "model.hpp"
+#include "pane.hpp"
 
 struct model;
 
-struct node_map : visible{
+struct node_map : pane{
 	// owns the single active map; assign with std::make_unique<SomeDerivedMap>(...)
 	static std::unique_ptr<node_map> global_map;
 	
@@ -36,6 +36,9 @@ struct node_map : visible{
 	void randomize_actions();
 	map_block* get_map_block(node* node);
 	model* get_model(unit* unit);
+
+	// pair<float, float> get_pos() override;
+	// pair<float, float> get_dimensions() override;
 };
 
 struct checker_map : node_map {
@@ -54,8 +57,8 @@ struct checker_map : node_map {
 	void update_blocks() override;
 	// void update_units() override;
 
-	pair <float, float> get_pos(pair<int, int> coordinates);
-	pair <float, float> get_dimensions();
+	pair <float, float> get_box_pos(pair<int, int> coordinates);
+	pair <float, float> get_box_dimensions();
 	
 };
 

@@ -1,10 +1,12 @@
 #include "include/callbacks.hpp"
+#include "map.hpp"
 #include <SDL3/SDL_timer.h>
+#include <cstddef>
 
 
 
 Uint32 update_map(void *userdata, SDL_TimerID timer_id, Uint32 interval) {
-    node_map::global_map.get()->update_units();
+    node_map::global_map.get()->update_units(); 
     node_map::global_map.get()->randomize_actions();
     return interval;
 };
@@ -14,10 +16,17 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv){
         SDL_Log("SDL_Init failed: %s", SDL_GetError());
         return SDL_APP_FAILURE;
     }
-
+    pane::top_pane = new pane("top_pane", nullptr, {0.005, 0.005}, {.99 , .99});
     Drawer::drawer = new Drawer;
     node_map::global_map = std::make_unique<checker_map>(192,108,0,0);
     node_map::global_map.get()->randomize_units();
+    pane::get_top_pane()->my_panes.push_back(node_map::global_map.get());
+    
+    node_map::global_map.get()->name = "map";
+    node_map::global_map.get()->rel_dimensions = {0.99, 0.99};
+    node_map::global_map.get()->rel_pos = {0.005, 0.005};
+    node_map::global_map.get()->parent_pane = pane::get_top_pane();
+
 
     SDL_TimerID timerID = SDL_AddTimer(50, update_map, NULL);
     return SDL_APP_CONTINUE;
@@ -39,7 +48,7 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
     SDL_SetRenderDrawColor(drawer->gRenderer, 0, 0, 0, 255);
     SDL_RenderClear(drawer->gRenderer);
 
-    node_map::global_map.get()->draw();
+    pane::get_top_pane()->draw();
 
     SDL_RenderPresent(drawer->gRenderer);
 
