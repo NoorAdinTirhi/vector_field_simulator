@@ -26,4 +26,7 @@ struct pane : visible {
 
     static pane* get_top_pane();
 
+    void set_parent_pane(pane* parent);
+    void set_relative_pos_n_dims(pair<float, float> pos, pair<float, float> dims);
+
 };

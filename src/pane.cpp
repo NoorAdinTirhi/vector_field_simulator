@@ -79,3 +79,12 @@ void pane::draw() {
         sub_pane->draw();
     };
 };
+
+void pane::set_parent_pane(pane* parent){
+    this->parent_pane = parent;
+};
+
+void pane::set_relative_pos_n_dims(pair<float, float> rel_pos, pair<float, float> rel_dims){
+    this->rel_pos = rel_pos;
+    this->rel_dimensions = rel_dims;
+};

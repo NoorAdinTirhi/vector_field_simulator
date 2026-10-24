@@ -1,4 +1,6 @@
 #include "visible.hpp"
+#include "reader.hpp"
+#include <iostream>
 
 void    visible::draw(){
     Drawer* drawer = Drawer::get();
@@ -36,6 +38,18 @@ bool    visible::is_being_hovered(){
         return distance < pow(radius,2);
     }
 };
+
+mouse_btn visible::is_being_clicked() {
+    Reader* reader = Reader::get();
+    if (!is_being_hovered()) return NONE;
+    if (reader->mouse_down.left > 0 or reader->mouse_down.middle > 0 or reader->mouse_down.right > 0)
+        cout << reader->mouse_down.left << " " << reader->mouse_down.middle << " " << reader->mouse_down.right << endl;
+    
+    if (reader->mouse_down.left > 0) return mouse_btn::LEFT;
+    if (reader->mouse_down.middle > 0) return mouse_btn::MIDDLE;
+    if (reader->mouse_down.right > 0) return mouse_btn::RIGHT;
+    return mouse_btn::NONE;
+};  
 
 
 pair<float, float>  visible::get_center(){assert(false);};

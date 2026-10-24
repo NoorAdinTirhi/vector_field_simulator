@@ -4,15 +4,15 @@
 #include <SDL3/SDL_events.h>
 #include "pane.hpp"
 #include <string>
+#include <iostream>
 
 struct button : pane {
     std::string text;
     Uint32 event_type;
 
-
-    // button(pair<float, float> pos, string text, Uint32 event_type);
-    // ~button();
+    button(string);
+    ~button();
+    
 
     void draw() override;
-
 };

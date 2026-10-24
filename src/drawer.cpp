@@ -8,6 +8,7 @@ Drawer* Drawer::drawer = nullptr;
 Drawer::Drawer() {
     bool sdl_init_result = SDL_CreateWindowAndRenderer("front line game", WINDOW_WIDTH, WINDOW_HEIGHT, SDL_WINDOW_RESIZABLE, &this->gWindow, &this->gRenderer);
     assert (sdl_init_result);
+    assert (TTF_Init);
     this->text_engine = TTF_CreateRendererTextEngine(this->gRenderer);
     this->init_colors_map();
 };
@@ -17,6 +18,7 @@ Drawer::~Drawer() {
     TTF_DestroyRendererTextEngine(this->text_engine);
     SDL_DestroyRenderer(this->gRenderer);
     SDL_DestroyWindow(this->gWindow);
+    TTF_Quit();
 };
 
 
@@ -77,17 +79,15 @@ void Drawer::init_colors_map() {
     this->team_colors.insert({HOVER, SDL_Color(0,255,255,255)});
 };
 
-void Drawer::drawText(string text, float font_size, pair<float, float> pos) {
-    TTF_Init();
+void Drawer::drawText(string text, float font_size, pair<float, float> passed_pos) {
     TTF_Font *font = TTF_OpenFont("font.ttf", font_size);
 
     TTF_Text *sdl_text = TTF_CreateText(text_engine, font, text.c_str(), 0);
 
-    TTF_DrawRendererText(sdl_text, pos.first, pos.second);
+    assert(TTF_DrawRendererText(sdl_text, passed_pos.first, passed_pos.second));
 
     TTF_DestroyText(sdl_text);
     TTF_CloseFont(font);
-    TTF_Quit();
 
 };
 

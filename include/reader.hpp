@@ -7,9 +7,18 @@
 #include <SDL3/SDL_log.h>
 
 using namespace std;
+union mouse_state {
+    short left;
+    short middle;
+    short right;
+};
+
+enum mouse_btn {NONE, LEFT, MIDDLE, RIGHT};
+
 struct Reader {
     static::Reader* reader;
     pair <float,float> mouse_position;
+    mouse_state mouse_down;
     bool win_resized;
 
     Reader();
@@ -18,5 +27,6 @@ struct Reader {
     static Reader* get();
 
     SDL_AppResult poll_events(void *appstate, SDL_Event *event);
-    void register_events();
+    void reset_state();
+    Uint32 register_event();
 };
