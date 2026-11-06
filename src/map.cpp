@@ -19,7 +19,7 @@ void node_map::randomize_units() {
     omp_set_num_threads(MAX_THREADS);
     #pragma omp parallel for
     for (map_block* it : this->graph){
-        if (distrib(gen) > 70){
+        if (distrib(gen) > 75){
             unit* new_unit = new unit(it->graph_node);
             model* new_model = new model();
             new_model->my_unit = new_unit;
